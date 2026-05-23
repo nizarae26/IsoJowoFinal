@@ -421,6 +421,8 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
         isDark ? Colors.white : const Color(0xFF13324E);
     final secondaryTextColor =
         isDark ? Colors.white70 : const Color(0xB313324E);
+    final highlightColor =
+        isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -465,6 +467,7 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
           SafeArea(
             bottom: false,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── Title & Subtitle ─────────────────────────────────────
                 Padding(
@@ -472,31 +475,29 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: 'Auto ',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFFF6D1A5),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: 'Auto ',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  color: highlightColor,
+                                ),
                               ),
-                            ),
-                            TextSpan(
-                              text: 'Alus',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
-                                color: primaryTextColor,
+                              TextSpan(
+                                text: 'Alus',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  color: primaryTextColor,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                        const SizedBox(height: 6),
-
-                        // Subtitle
+                        const SizedBox(height: 4),
                         Text(
                           'Gak perlu takut kualat pas ngomong sama wong tuo. Ketik Ngoko, langsung dadi Krama Alus!',
                           style: TextStyle(
@@ -535,7 +536,7 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
                             style: const TextStyle(
                               fontFamily: 'Noto Sans Javanese',
                               fontSize: 13,
-                              color: Color(0xFF373737),
+                              color: Colors.white,
                               height: 1.8,
                             ),
                             decoration: const InputDecoration(
@@ -544,7 +545,7 @@ class _AutoAlusScreenState extends State<AutoAlusScreen> {
                               hintStyle: TextStyle(
                                 fontFamily: 'Noto Sans Javanese',
                                 fontSize: 13,
-                                color: Color(0xFF373737),
+                                color: Colors.white70,
                                 height: 1.8,
                               ),
                               border: InputBorder.none,

@@ -37,10 +37,10 @@ class _LoginScreenState extends State<LoginScreen> {
         password: password,
       );
       if (mounted) {
-        // Gunakan MaterialPageRoute agar lebih aman jika '/home' belum diregister di main.dart
-        Navigator.pushReplacement(
+        Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (_) => const HomeScreen()),
+          (route) => false,
         );
       }
     } on AuthException catch (e) {

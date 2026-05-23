@@ -387,6 +387,8 @@ class _NjawiLookScreenState extends State<NjawiLookScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryTextColor = isDark ? Colors.white : const Color(0xFF13324E);
+    final highlightColor =
+        isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -431,6 +433,7 @@ class _NjawiLookScreenState extends State<NjawiLookScreen> {
           SafeArea(
             bottom: false,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── Title & Subtitle ─────────────────────────────────────
                 Padding(
@@ -438,29 +441,29 @@ class _NjawiLookScreenState extends State<NjawiLookScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: 'Njawi ',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
-                                color: Color(0xFFF6D1A5),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: 'Njawi ',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  color: highlightColor,
+                                ),
                               ),
-                            ),
-                            TextSpan(
-                              text: 'Look',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w700,
-                                color: primaryTextColor,
+                              TextSpan(
+                                text: 'Look',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  color: primaryTextColor,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 4),
                         Text(
                           'Upload fotomu dan biarkan AI yang merubah foto kamu jadi nuansa Jawa paling otentik.',
                           style: TextStyle(

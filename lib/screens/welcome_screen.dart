@@ -9,6 +9,7 @@ class WelcomeScreen extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryTextColor =
         isDark ? Colors.white : const Color(0xFF13324E);
+    final highlightColor = isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -46,7 +47,7 @@ class WelcomeScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 58,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFFF6D1A5),
+                          color: highlightColor,
                         ),
                       ),
                     ],

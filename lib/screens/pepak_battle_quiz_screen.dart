@@ -268,6 +268,8 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryTextColor =
         isDark ? Colors.white : const Color(0xFF13324E);
+    final highlightColor =
+        isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -313,7 +315,7 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFFF6D1A5),
+                              color: highlightColor,
                             ),
                           ),
                         ]),
@@ -335,7 +337,7 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFFF6D1A5),
+                              color: highlightColor,
                             ),
                           ),
                           TextSpan(
@@ -639,6 +641,8 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryTextColor =
         isDark ? Colors.white : const Color(0xFF13324E);
+    final highlightColor =
+        isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     String message;
     if (percentage >= 90) {
@@ -667,6 +671,7 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
             ),
           ),
           SafeArea(
+            bottom: false,
             child: FadeTransition(
               opacity: _resultFadeAnim,
               child: Column(
@@ -699,7 +704,7 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFF6D1A5),
+                                color: highlightColor,
                               ),
                             ),
                           ]),
@@ -721,7 +726,7 @@ class _PepakBattleQuizScreenState extends State<PepakBattleQuizScreen>
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFF6D1A5),
+                                color: highlightColor,
                               ),
                             ),
                             TextSpan(

@@ -247,6 +247,8 @@ class _FlashJowoScreenState extends State<FlashJowoScreen> {
         isDark ? Colors.white : const Color(0xFF13324E);
     final secondaryTextColor =
         isDark ? Colors.white70 : const Color(0xB313324E);
+    final highlightColor =
+        isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -291,6 +293,7 @@ class _FlashJowoScreenState extends State<FlashJowoScreen> {
           SafeArea(
             bottom: false,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ── Title & Subtitle ─────────────────────────────────────
                 Padding(
@@ -306,7 +309,7 @@ class _FlashJowoScreenState extends State<FlashJowoScreen> {
                               style: TextStyle(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFFF6D1A5),
+                                color: highlightColor,
                               ),
                             ),
                             TextSpan(

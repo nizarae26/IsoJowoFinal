@@ -119,6 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final highlightColor = isDark ? const Color(0xFFF6D1A5) : const Color(0xFFC6964B);
 
     return Scaffold(
       // FIX: Mengikuti scaffoldBackgroundColor dari tema agar mode light berubah krem/terang
@@ -144,7 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   text: 'Jowo',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFFF6D1A5),
+                    color: highlightColor,
                     fontSize: 22,
                   ),
                 ),

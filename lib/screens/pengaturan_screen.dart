@@ -26,21 +26,9 @@ class PengaturanScreen extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-              child: Text(
-                'Pengaturan',
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w700,
-                  color: colors.titleText,
-                  letterSpacing: -1.0,
-                ),
-              ),
-            ),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -51,7 +39,7 @@ class PengaturanScreen extends StatelessWidget {
                         _SettingsRow(
                           label: 'Ubah Detail Akun',
                           colors: colors,
-                          onTap: () {},
+                          onTap: () => _showInfoDialog(context, colors, 'Ubah Detail Akun', 'Fitur untuk mengubah profil, kata sandi, dan foto akun sedang dalam tahap pengembangan.'),
                         ),
                       ],
                     ),
@@ -65,7 +53,7 @@ class PengaturanScreen extends StatelessWidget {
                         _SettingsRow(
                           label: 'Notifikasi',
                           colors: colors,
-                          onTap: () {},
+                          onTap: () => _showInfoDialog(context, colors, 'Pengaturan Notifikasi', 'Pengaturan notifikasi pengingat belajar harian dan progres akan segera hadir pada pembaruan berikutnya!'),
                         ),
                       ],
                     ),
@@ -77,13 +65,13 @@ class PengaturanScreen extends StatelessWidget {
                         _SettingsRow(
                           label: 'Hubungi Kami',
                           colors: colors,
-                          onTap: () {},
+                          onTap: () => _showInfoDialog(context, colors, 'Hubungi Kami', 'Punya pertanyaan atau masukan?\n\nSilakan kirimkan email Anda ke:\nsupport@isojowo.com'),
                         ),
                         _RowDivider(color: colors.divider),
                         _SettingsRow(
                           label: 'Kebijakan Privasi',
                           colors: colors,
-                          onTap: () {},
+                          onTap: () => _showInfoDialog(context, colors, 'Kebijakan Privasi', 'Privasi Anda penting bagi kami.\nData progres belajar Anda disimpan dengan aman dan tidak akan dibagikan kepada pihak ketiga tanpa persetujuan Anda.'),
                         ),
                         _RowDivider(color: colors.divider),
                         _SettingsRow(
@@ -169,6 +157,51 @@ class PengaturanScreen extends StatelessWidget {
             ),
             child: const Text(
               'Ya, Keluar',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showInfoDialog(BuildContext context, AppColors colors, String title, String message) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: colors.cardBackground,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Colors.black, width: 1),
+        ),
+        title: Text(
+          title,
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            color: colors.cardText,
+            fontSize: 20,
+          ),
+        ),
+        content: Text(
+          message,
+          style: TextStyle(
+            color: colors.cardText, 
+            fontSize: 14,
+            height: 1.5,
+          ),
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: colors.accent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ),
+            child: const Text(
+              'Mengerti',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
